@@ -1,18 +1,22 @@
 import { Request, Response } from "express";
 import * as authService from "./auth.service";
 
-export const RegisterUser = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const data = req.body;
-  if (!data) {
-    res.json("Provide data");
-    return;
+export const register = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { name, email, password } = req.body;
+    const user = await authService.registerStudent(name, email, password);
+    res.status(201).json(user);
+  } catch (err: any) {
+    res.status(400).json({ message: err.message });
   }
-  const newUser = await authService.RegisterUser(data);
-  res.status(200).json({
-    success: true,
-    user: newUser,
-  });
+};
+
+export const login = async (req: Request, res: Response) => {
+  try {
+    const { email, password } = req.body;
+    const token = await authService.loginUser(email, password);
+    res.json(token);
+  } catch (err: any) {
+    res.status(400).json({ message: err.message });
+  }
 };

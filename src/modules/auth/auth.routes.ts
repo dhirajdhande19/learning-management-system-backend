@@ -1,10 +1,11 @@
 import { Router } from "express";
 import * as authController from "./auth.controller";
 import { validate } from "../../middlewares/validate.middleware";
-import { registerSchema } from "./auth.schema";
+import { loginSchema, registerSchema } from "./auth.schema";
 
 const router = Router();
 
-router.post("/register", validate(registerSchema), authController.RegisterUser);
+router.post("/register", validate(registerSchema), authController.register);
+router.post("/login", validate(loginSchema), authController.login);
 
 export default router;
