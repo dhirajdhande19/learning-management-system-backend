@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { authenticate } from "../../middlewares/auth.middleware";
 import { requireRole } from "../../middlewares/role.middleware";
-import { addChapterHandler } from "./chapter.controller";
+import { addChapterHandler, getChaptersHandler } from "./chapter.controller";
 import { validate } from "../../middlewares/validate.middleware";
 import { createChapterSchema } from "./chapter.schema";
 
@@ -13,6 +13,12 @@ router.post(
   requireRole(["MENTOR"]),
   validate(createChapterSchema),
   addChapterHandler
+);
+router.get(
+  "/:courseId/chapters",
+  authenticate,
+  requireRole(["STUDENT"]),
+  getChaptersHandler
 );
 
 export default router;

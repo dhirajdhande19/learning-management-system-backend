@@ -18,3 +18,25 @@ export const addChapter = async (
 
   return await result.rows[0];
 };
+
+export const getChaptersWithProgress = async (
+  courseId: number,
+  studentId: number
+) => {
+  const result = await pool.query(
+    `
+    SELECT ch.*,
+    EXISTS (
+      SELECT 1 FROM chapter_progress cp
+      WHERE cp.chapter_id = ch.id
+      AND cp.student_id = $2
+    ) AS completed
+    FROM chapters ch
+    WHERE ch.course_id = $1
+    ORDER BY ch.sequence_order
+    `,
+    [courseId, studentId]
+  );
+
+  return result.rows;
+};
