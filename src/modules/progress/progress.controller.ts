@@ -43,6 +43,6 @@ export const completeChapterHandler = async (
     await issueCertificateIfEligible(studentId, chapter.course_id);
     res.json({ message: "Chapter completed" });
   } catch (err: any) {
-    res.status(400).json({ message: err.message });
+    res.status(400).json({ message: "Invalid chapter completion request" });
   }
 };

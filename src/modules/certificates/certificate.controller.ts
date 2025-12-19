@@ -24,6 +24,6 @@ export const getCertificateHandler = async (
 
     res.json(result.rows[0]);
   } catch (err: any) {
-    res.status(400).json({ message: err.message });
+    res.status(403).json({ message: err.message });
   }
 };
