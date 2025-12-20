@@ -6,5 +6,5 @@ export const createCourseSchema = z.object({
 });
 
 export const assignCourseSchema = z.object({
-  studentId: z.string(),
+  studentId: z.number(),
 });
