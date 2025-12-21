@@ -11,8 +11,17 @@ import userRoutes from "./modules/users/user.routes";
 
 const app = express();
 
-cors({ origin: true, credentials: true });
-
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://learnova-frontend-lms.vercel.app",
+    ],
+    methods: ["GET", "POST", "PUT", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: "50kb" }));
 app.use(express.urlencoded({ extended: true, limit: "50kb" }));
 
