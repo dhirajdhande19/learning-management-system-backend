@@ -7,7 +7,8 @@ The backend focuses on **authentication, role-based access control (RBAC), cours
 ---
 ## 🔗 Live Demo
 
- [Frontend](https://learnova-frontend-lms.vercel.app)
+ [Frontend](https://learnova-frontend-lms.vercel.app)  
+ [Demo Video](https://drive.google.com/file/d/12lBpISdZUZPBHNhNPvRsO9xbD5kFgX_N/view?usp=sharing)
 
 ---
 
