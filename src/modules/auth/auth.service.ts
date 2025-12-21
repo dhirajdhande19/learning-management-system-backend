@@ -8,6 +8,9 @@ export const registerStudent = async (
   email: string,
   password: string
 ) => {
+  console.log("JWT_SECRET exists:", !!JWT_SECRET);
+  console.log("DB URL exists:", !!process.env.DATABASE_URL);
+
   const hashedPassword = await bcrypt.hash(password, 10);
 
   const result = pool.query(
@@ -21,6 +24,9 @@ export const registerStudent = async (
 };
 
 export const loginUser = async (email: string, password: string) => {
+  console.log("JWT_SECRET exists:", !!JWT_SECRET);
+  console.log("DB URL exists:", !!process.env.DATABASE_URL);
+
   const result = await pool.query(`SELECT * FROM users WHERE email = $1`, [
     email,
   ]);
